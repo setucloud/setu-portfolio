@@ -1,0 +1,540 @@
+/* ==========================================================================
+   CSS Variables - Soft Pastel & Elegant Palette for Setu Mondal
+   ========================================================================== */
+   :root {
+    /* Primary brand colors - Professional yet subtly feminine */
+    --primary-brand: #e87ba9; /* Soft dusty rose */
+    --primary-light: #fbebf1;
+    --primary-dark: #c15582;
+    
+    /* Secondary accents */
+    --secondary-brand: #a8b2d1;
+    --pastel-pink: #ffeef4;
+    --pastel-blue: #e8f4f8;
+    --pastel-purple: #f3e5f5;
+    --pastel-info: #e0f7fa;
+    --pastel-green: #e8f5e9;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #e87ba9 0%, #f7aab5 100%);
+    --gradient-bg: linear-gradient(135deg, #fdfbfb 0%, #ffeaf1 100%);
+    
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    
+    /* Neutrals */
+    --dark-custom: #1a1a2e;
+    --light-custom: #fafafa;
+    --text-dark: #2b2b2b;
+    --text-muted: #6c757d;
+    
+    /* Effects and Transitions */
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 35px rgba(232, 123, 169, 0.15);
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Base Styles & Resets
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    background-color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+}
+
+a {
+    transition: var(--transition-normal);
+}
+
+/* ==========================================================================
+   Typography & Utilities
+   ========================================================================== */
+.text-primary-brand { color: var(--primary-brand) !important; }
+.bg-primary-brand { background-color: var(--primary-brand) !important; }
+.border-primary-brand { border-color: var(--primary-brand) !important; }
+
+.bg-pastel-pink { background-color: var(--pastel-pink) !important; }
+.bg-pastel-blue { background-color: var(--pastel-blue) !important; }
+.bg-pastel-purple { background-color: var(--pastel-purple) !important; }
+.bg-pastel-info { background-color: var(--pastel-info) !important; }
+
+.bg-light-custom { background-color: var(--light-custom) !important; }
+.bg-dark-custom { background-color: var(--dark-custom) !important; }
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tracking-wider { letter-spacing: 0.1em; }
+.text-light-50 { color: rgba(255, 255, 255, 0.6) !important; }
+.transition-all { transition: var(--transition-normal) !important; }
+
+/* Buttons */
+.btn-primary-custom {
+    background: var(--primary-brand);
+    color: white;
+    border: none;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary-custom::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--gradient-primary);
+    z-index: -1;
+    transition: opacity var(--transition-normal);
+    opacity: 0;
+}
+
+.btn-primary-custom:hover::before { opacity: 1; }
+.btn-primary-custom:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(232, 123, 169, 0.3);
+}
+
+.btn-outline-custom {
+    color: var(--text-dark);
+    border: 2px solid var(--primary-brand);
+    background: transparent;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary-brand);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(232, 123, 169, 0.2);
+}
+
+.hover-text-primary:hover { color: var(--primary-brand) !important; }
+.hover-border-primary:hover { border-color: var(--primary-brand) !important; }
+.hover-text-white:hover { color: white !important; }
+.hover-bg-primary:hover { 
+    background-color: var(--primary-brand) !important;
+    border-color: var(--primary-brand) !important; 
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.transition-navbar {
+    transition: all var(--transition-normal);
+}
+
+.navbar-scrolled {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    padding-top: 0.8rem !important;
+    padding-bottom: 0.8rem !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.nav-link {
+    color: var(--text-dark) !important;
+    position: relative;
+    font-weight: 500;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 10%;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-brand);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 80%;
+}
+
+.nav-link.active {
+    color: var(--primary-brand) !important;
+}
+
+.nav-link.btn {
+    color: white !important;
+}
+.nav-link.btn::after { display: none; }
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    background: var(--gradient-bg);
+    overflow: hidden;
+}
+
+.hero-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.4;
+}
+
+.hero-shape-1 {
+    width: 400px;
+    height: 400px;
+    background-color: #f7aab5;
+    top: -100px;
+    right: -100px;
+}
+
+.hero-shape-2 {
+    width: 300px;
+    height: 300px;
+    background-color: #a8b2d1;
+    bottom: 100px;
+    left: -50px;
+}
+
+.hero-image-wrapper {
+    z-index: 2;
+}
+
+.blob-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    background: var(--primary-brand);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morph 8s ease-in-out infinite both alternate;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+@keyframes morph {
+    0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+    67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+}
+
+.floating-badge {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+.badge-1 { top: 10%; right: 10%; animation-delay: 0s; }
+.badge-2 { bottom: 10%; left: 0; animation-delay: 2s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    z-index: 10;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+    40% { transform: translateY(-20px) translateX(-50%); }
+    60% { transform: translateY(-10px) translateX(-50%); }
+}
+
+/* ==========================================================================
+   Divider Component
+   ========================================================================== */
+.divider {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-brand);
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   Education Timeline
+   ========================================================================== */
+.timeline {
+    border-left: 3px solid var(--primary-light);
+    padding-left: 30px;
+    margin-left: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    left: -42px;
+    top: 5px;
+    border: 4px solid white;
+    box-shadow: 0 0 0 3px rgba(232, 123, 169, 0.2);
+    z-index: 2;
+    transition: var(--transition-normal);
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 5px rgba(232, 123, 169, 0.3);
+}
+
+.timeline-content {
+    transition: var(--transition-normal);
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover) !important;
+    border-color: var(--primary-light) !important;
+}
+
+/* ==========================================================================
+   Skills Section
+   ========================================================================== */
+.skill-card {
+    transition: var(--transition-normal);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.custom-progress {
+    border-radius: 20px;
+}
+
+.progress {
+    background-color: #f1f3f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.tool-badge {
+    transition: var(--transition-fast);
+}
+
+.tool-badge:hover {
+    background-color: white !important;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Projects Section
+   ========================================================================== */
+.project-card {
+    transition: var(--transition-normal);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.project-img-wrapper img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-overlay {
+    background: rgba(26, 26, 46, 0.7);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.project-card:hover .project-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay .btn {
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.1s;
+}
+
+.project-card:hover .project-overlay .btn {
+    transform: translateY(0);
+}
+
+.project-overlay .btn:hover {
+    background-color: var(--primary-brand);
+    color: white !important;
+}
+.project-overlay .btn:hover i {
+    color: white !important;
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+.contact-shape-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--pastel-pink);
+    border-radius: 50%;
+    filter: blur(80px);
+    left: -200px;
+    top: -200px;
+    opacity: 0.5;
+}
+
+.form-control {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+.form-control:focus {
+    color: #212529;
+    background-color: #fff;
+    border-color: #f7aab5;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(232, 123, 169, 0.25);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    background-color: #1a1a2e; /* Deep elegant dark blue */
+}
+
+.social-btn {
+    text-decoration: none;
+}
+
+.social-btn i {
+    transition: var(--transition-fast);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+/* Scroll Reveal Classes */
+.reveal, .reveal-up, .reveal-left, .reveal-right {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    will-change: transform, opacity;
+}
+
+.reveal { transform: scale(0.98); }
+.reveal-up { transform: translateY(40px); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+
+.reveal.active, 
+.reveal-up.active, 
+.reveal-left.active, 
+.reveal-right.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0) scale(1);
+}
+
+/* Progress bar animation */
+.progress-bar {
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: white;
+        padding: 1rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-top: 1rem;
+    }
+    
+    .blob-bg {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .timeline {
+        margin-left: 10px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .display-3 { font-size: 3rem; }
+    .display-5 { font-size: 2.2rem; }
+    
+    .hero-img {
+        width: 280px !important;
+        height: 280px !important;
+    }
+    
+    .hero-section {
+        padding-top: 80px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .timeline {
+        padding-left: 20px;
+        border-left-width: 2px;
+    }
+    .timeline-dot {
+        width: 16px;
+        height: 16px;
+        left: -29px;
+        top: 6px;
+        border-width: 3px;
+    }
+}
